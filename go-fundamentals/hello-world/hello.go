@@ -2,10 +2,16 @@ package main
 
 import "fmt"
 
+const englishHelloPrefix = "Hello, "
+
 func Hello(name string) string {
-	return fmt.Sprintf("Hello, %s", name)
+	if name == "" {
+		return "Hello, World"
+	}
+	return fmt.Sprintf("%s%s", englishHelloPrefix, name)
 }
 
 func main() {
 	fmt.Println(Hello("Chris"))
+	fmt.Println(Hello(""))
 }
